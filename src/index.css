@@ -27,6 +27,12 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Offset anchored sections below the fixed header (for deep links from the Gallery site) */
+section[id],
+div[id="home"] {
+  scroll-margin-top: 90px;
+}
+
 body {
   font-family: 'Inter', system-ui, sans-serif;
   line-height: 1.6;
