@@ -1,4 +1,4 @@
-import{r as L,j as ke}from"./index-L8vhfxQ_.js";const fe={low:{sim:64,dye:512,iterations:10},medium:{sim:96,dye:1024,iterations:16},high:{sim:128,dye:1440,iterations:20}},Ye=256,xt=4,me=.3,ht=.7,pt="splash-cursor",gt="splash-cursor__canvas",Tt=`#version 300 es
+import{r as L,j as ke}from"./index-nQrQqjeT.js";const fe={low:{sim:64,dye:512,iterations:10},medium:{sim:96,dye:1024,iterations:16},high:{sim:128,dye:1440,iterations:20}},Ye=256,xt=4,me=.3,ht=.7,pt="splash-cursor",gt="splash-cursor__canvas",Tt=`#version 300 es
 precision highp float;
 in vec2 aPosition;
 uniform vec2 texelSize;
