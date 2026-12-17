@@ -2,6 +2,7 @@ import React from 'react';
 import { FaLinkedin, FaGithub, FaTwitter } from 'react-icons/fa';
 import { SiBehance } from 'react-icons/si';
 import { useLanguage } from '../contexts/LanguageContext';
+import { FooterGlitch } from './effects/FooterGlitch';
 
 export const Footer: React.FC = () => {
   const { t } = useLanguage();
@@ -17,15 +18,16 @@ export const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="bg-gray-900 dark:bg-black text-white py-16">
-      <div className="container mx-auto px-6">
+    <footer className="bg-gray-900 dark:bg-black text-white pb-16">
+      <FooterGlitch />
+      <div className="container mx-auto px-6 pt-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           
           {/* Brand Section */}
           <div className="lg:col-span-2">
             <button
               onClick={() => scrollToSection('home')}
-              className="text-2xl font-bold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent mb-6 block hover:scale-105 transition-transform duration-300"
+              className="shine-text shine-text--soft text-2xl font-bold mb-6 block hover:scale-105 transition-transform duration-300"
             >
               Aboelyazed Hatem
             </button>

@@ -8,6 +8,8 @@ import { Portfolio } from './components/Portfolio';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
+import { AmbientCursor } from './components/effects/AmbientCursor';
+import { TechMarquee } from './components/effects/TechMarquee';
 
 // Scroll to the section in the URL hash on first load.
 // Needed for deep links coming from the Gallery site (e.g. /My_Prof/#contact),
@@ -41,12 +43,14 @@ function App() {
           <Header />
           <main>
             <Hero />
+            <TechMarquee />
             <Skills />
             <Portfolio />
             <Contact />
           </main>
           <Footer />
           <FloatingWhatsApp />
+          <AmbientCursor />
         </div>
       </LanguageProvider>
     </ThemeProvider>

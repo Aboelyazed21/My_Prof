@@ -8,6 +8,7 @@ import {
 import { SiBehance } from 'react-icons/si';
 import { useLanguage } from '../contexts/LanguageContext';
 import { AnimatedSection } from './AnimatedSection';
+import { HeroParticles } from './effects/HeroParticles';
 import profileImage from '../assets/profile.jpg';
 import { TypeAnimation } from 'react-type-animation';
 
@@ -126,6 +127,12 @@ export const Hero: React.FC = () => {
         />
 
       </div>
+
+      {/* =====================================================
+          AMBIENT PARTICLES
+      ====================================================== */}
+
+      <HeroParticles />
 
       {/* =====================================================
           MAIN CONTAINER
