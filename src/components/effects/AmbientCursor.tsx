@@ -1,5 +1,4 @@
 import React, { Suspense, lazy, useEffect, useState } from 'react';
-import { useTheme } from '../../contexts/ThemeContext';
 import { supportsWebGL2, useMotionPreferences, whenIdle } from '../../hooks/useMotionPreferences';
 
 const SplashCursor = lazy(() => import('./SplashCursor'));
@@ -13,7 +12,6 @@ const SplashCursor = lazy(() => import('./SplashCursor'));
  * The chunk is loaded after first paint so it never delays the hero.
  */
 export const AmbientCursor: React.FC = () => {
-  const { isDark } = useTheme();
   const { reduced, finePointer, wideScreen } = useMotionPreferences();
   const [ready, setReady] = useState(false);
 
@@ -32,24 +30,7 @@ export const AmbientCursor: React.FC = () => {
 
   return (
     <Suspense fallback={null}>
-      <SplashCursor
-        // Brand hues only: blue -> indigo -> violet, no rainbow.
-        colors={['#3b82f6', '#6366f1', '#a855f7']}
-        rainbow={false}
-        intensity={0.5}
-        size={0.85}
-        force={1}
-        swirl={3}
-        trail={0.9}
-        momentum={1}
-        shading={1}
-        glow={0.15}
-        quality="medium"
-        clickSplash={false}
-        intro
-        theme={isDark ? 'dark' : 'light'}
-        zIndex={30}
-      />
+      <SplashCursor zIndex={30} />
     </Suspense>
   );
 };

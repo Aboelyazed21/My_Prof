@@ -3,7 +3,7 @@ import { FaWhatsapp } from 'react-icons/fa';
 
 export const FloatingWhatsApp: React.FC = () => {
   const handleWhatsAppClick = () => {
-    const phoneNumber = '+966501234567'; // Replace with actual phone number
+    const phoneNumber = '201060965014'; // Replace with actual phone number
     const message = 'Hello! I would like to discuss a project with you.';
     const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
     window.open(url, '_blank');
