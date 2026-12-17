@@ -384,6 +384,7 @@ export const Portfolio: React.FC = () => {
                     {project.tags.slice(0, 3).map((tag, tagIndex) => (
                       <span
                         key={tagIndex}
+                        dir="ltr"
                         className="text-xs bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-300 px-3 py-1 rounded-full font-medium"
                       >
                         {tag}
@@ -488,7 +489,7 @@ export const Portfolio: React.FC = () => {
                   </h3>
                   <div className="flex flex-wrap gap-2">
                     {selectedProject.tags.map((tech, idx) => (
-                      <span key={idx} className="px-3 py-1.5 bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300 rounded-lg text-sm font-medium">
+                      <span dir="ltr" key={idx} className="px-3 py-1.5 bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300 rounded-lg text-sm font-medium">
                         {tech}
                       </span>
                     ))}

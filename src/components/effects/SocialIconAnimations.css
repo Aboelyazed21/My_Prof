@@ -1,0 +1,164 @@
+.social-link {
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
+  transform: translateY(0);
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
+
+.social-link::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  z-index: -1;
+  border-radius: 16px;
+  background: radial-gradient(circle, currentColor 0%, transparent 72%);
+  opacity: 0;
+  filter: blur(8px);
+  transition: opacity 220ms ease;
+  pointer-events: none;
+}
+
+.social-link svg {
+  transform-origin: center;
+  will-change: transform;
+}
+
+.social-link--twitter svg {
+  animation: twitter-idle 6.4s ease-in-out infinite;
+}
+
+.social-link--github svg {
+  transform-origin: 50% 72%;
+  animation: github-idle 7.2s ease-in-out infinite;
+}
+
+.social-link--linkedin svg {
+  animation: linkedin-idle 8s ease-in-out infinite;
+}
+
+.social-link--behance svg {
+  animation: behance-idle 7s ease-in-out infinite;
+}
+
+.social-link:hover,
+.social-link:focus-visible {
+  transform: translateY(-3px);
+  border-color: currentColor;
+  box-shadow: 0 8px 18px rgb(30 64 175 / 18%);
+}
+
+.social-link:hover::before,
+.social-link:focus-visible::before {
+  opacity: 0.16;
+}
+
+.social-link--twitter:hover svg,
+.social-link--twitter:focus-visible svg {
+  animation: twitter-flight 560ms cubic-bezier(0.22, 0.8, 0.25, 1);
+}
+
+.social-link--github:hover svg,
+.social-link--github:focus-visible svg {
+  animation: github-flick 560ms ease-in-out;
+}
+
+.social-link--linkedin:hover svg,
+.social-link--linkedin:focus-visible svg {
+  animation: linkedin-pop 420ms cubic-bezier(0.2, 0.8, 0.25, 1);
+}
+
+.social-link--behance:hover svg,
+.social-link--behance:focus-visible svg {
+  animation: behance-tilt 480ms ease-in-out;
+}
+
+.social-link--twitter::after {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 58%;
+  width: 15px;
+  height: 2px;
+  border-radius: 999px;
+  background: currentColor;
+  opacity: 0;
+  transform: rotate(-26deg) scaleX(0.2);
+  transform-origin: right center;
+  pointer-events: none;
+}
+
+.social-link--twitter:hover::after,
+.social-link--twitter:focus-visible::after {
+  animation: twitter-trail 480ms ease-out;
+}
+
+@keyframes twitter-idle {
+  0%, 86%, 100% { transform: translateY(0) rotate(0); }
+  92% { transform: translateY(-1px) rotate(-2deg); }
+}
+
+@keyframes twitter-flight {
+  0% { transform: translate(0, 0) rotate(0) scale(1); }
+  36% { transform: translate(3px, -4px) rotate(10deg) scale(1.08); }
+  68% { transform: translate(1px, -1px) rotate(-4deg) scale(1.03); }
+  100% { transform: translate(0, 0) rotate(0) scale(1); }
+}
+
+@keyframes twitter-trail {
+  0% { opacity: 0; transform: rotate(-26deg) scaleX(0.2); }
+  35% { opacity: 0.55; transform: rotate(-26deg) scaleX(1); }
+  100% { opacity: 0; transform: rotate(-26deg) translateX(-4px) scaleX(0.35); }
+}
+
+@keyframes github-idle {
+  0%, 88%, 100% { transform: rotate(0); }
+  94% { transform: rotate(1.5deg); }
+}
+
+@keyframes github-flick {
+  0% { transform: rotate(0) translateY(0); }
+  28% { transform: rotate(-8deg) translateY(-2px); }
+  58% { transform: rotate(5deg) translateY(-1px); }
+  100% { transform: rotate(0) translateY(0); }
+}
+
+@keyframes linkedin-idle {
+  0%, 90%, 100% { transform: scale(1); }
+  95% { transform: scale(1.025); }
+}
+
+@keyframes linkedin-pop {
+  0% { transform: scale(1); }
+  45% { transform: translateY(-3px) scale(1.16); }
+  72% { transform: translateY(1px) scale(0.96); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+@keyframes behance-idle {
+  0%, 88%, 100% { transform: rotate(0); }
+  94% { transform: rotate(-1.5deg); }
+}
+
+@keyframes behance-tilt {
+  0% { transform: rotate(0) scale(1); }
+  38% { transform: rotate(-8deg) scale(1.08); }
+  70% { transform: rotate(4deg) scale(1.03); }
+  100% { transform: rotate(0) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .social-link,
+  .social-link::before,
+  .social-link::after,
+  .social-link svg {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+
+  .social-link:hover,
+  .social-link:focus-visible {
+    box-shadow: none;
+  }
+}

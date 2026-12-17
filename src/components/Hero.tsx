@@ -11,9 +11,10 @@ import { AnimatedSection } from './AnimatedSection';
 import { HeroParticles } from './effects/HeroParticles';
 import profileImage from '../assets/profile.jpg';
 import { TypeAnimation } from 'react-type-animation';
+import './effects/SocialIconAnimations.css';
 
 export const Hero: React.FC = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
@@ -336,7 +337,7 @@ export const Hero: React.FC = () => {
                       mt-0.5
                     "
                   >
-                    Years
+                    {t('years')}
                   </span>
 
                 </div>
@@ -413,7 +414,7 @@ export const Hero: React.FC = () => {
                         dark:text-gray-200
                       "
                     >
-                      Available
+                      {t('available')}
                     </span>
 
                   </div>
@@ -432,12 +433,12 @@ export const Hero: React.FC = () => {
           ================================================== */}
 
           <div
-            className="
+            className={`
               space-y-6
               md:space-y-8
               text-center
-              lg:text-left
-            "
+              ${language === 'ar' ? 'lg:text-right' : 'lg:text-left'}
+            `}
           >
 
             {/* =================================================
@@ -481,7 +482,7 @@ export const Hero: React.FC = () => {
                   "
                 />
 
-                Full-Stack Developer
+                {t('heroBadge')}
 
               </div>
 
@@ -520,11 +521,11 @@ export const Hero: React.FC = () => {
                 >
 
                   <TypeAnimation
+                    key={language}
                     sequence={[
-                      "I'm Eng. Aboelyazed",
+                      t('heroTitleName'),
                       1800,
-
-                      "I'm a Full-Stack Developer",
+                      t('heroTitleRole'),
                       1800,
                     ]}
                     wrapper="span"
@@ -551,7 +552,7 @@ export const Hero: React.FC = () => {
             >
 
               <p
-                className="
+                className={`
                   text-base
                   sm:text-lg
                   md:text-xl
@@ -563,12 +564,13 @@ export const Hero: React.FC = () => {
                   lg:mx-0
                   min-h-[6em]
                   sm:min-h-[4em]
-                "
+                `}
               >
 
                 <TypeAnimation
+                  key={language}
                   sequence={[
-                    t('heroDescription') as string,
+                    t('heroDescription'),
                   ]}
                   wrapper="span"
                   speed={45}
@@ -728,6 +730,7 @@ export const Hero: React.FC = () => {
                     Icon: FiLinkedin,
                     href: '#',
                     label: 'LinkedIn',
+                    motion: 'linkedin',
                     color:
                       'hover:text-blue-600 hover:border-blue-500 hover:bg-blue-50 dark:hover:bg-blue-500/10',
                   },
@@ -736,6 +739,7 @@ export const Hero: React.FC = () => {
                     Icon: FiGithub,
                     href: '#',
                     label: 'GitHub',
+                    motion: 'github',
                     color:
                       'hover:text-gray-900 dark:hover:text-white hover:border-gray-500 hover:bg-gray-100 dark:hover:bg-gray-800',
                   },
@@ -744,6 +748,7 @@ export const Hero: React.FC = () => {
                     Icon: FiTwitter,
                     href: '#',
                     label: 'Twitter',
+                    motion: 'twitter',
                     color:
                       'hover:text-blue-400 hover:border-blue-400 hover:bg-blue-50 dark:hover:bg-blue-500/10',
                   },
@@ -752,6 +757,7 @@ export const Hero: React.FC = () => {
                     Icon: SiBehance,
                     href: '#',
                     label: 'Behance',
+                    motion: 'behance',
                     color:
                       'hover:text-blue-500 hover:border-blue-500 hover:bg-blue-50 dark:hover:bg-blue-500/10',
                   },
@@ -761,6 +767,7 @@ export const Hero: React.FC = () => {
                     href,
                     label,
                     color,
+                    motion,
                   }) => (
                     <a
                       key={label}
@@ -782,10 +789,10 @@ export const Hero: React.FC = () => {
                         text-gray-500
                         dark:text-gray-400
                         ${color}
+                        social-link
+                        social-link--${motion}
                         transition-all
                         duration-300
-                        hover:-translate-y-1
-                        hover:shadow-lg
                       `}
                     >
 

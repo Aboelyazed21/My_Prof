@@ -101,6 +101,7 @@ export const Header: React.FC = () => {
 
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            aria-label={isMobileMenuOpen ? t('closeMenu') : t('openMenu')}
             className="md:hidden w-10 h-10 flex items-center justify-center text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors duration-300"
           >
             {isMobileMenuOpen ? <FiX size={20} /> : <FiMenu size={20} />}
@@ -115,7 +116,9 @@ export const Header: React.FC = () => {
         <div className="bg-white dark:bg-gray-900 shadow-lg mx-4 mb-4 rounded-lg py-4 px-6">
           <div className="flex flex-col space-y-4">
             {navItems.map(({ key, id, url }) => {
-              const mobileClassName = "text-gray-800 dark:text-gray-200 hover:text-blue-600 dark:hover:text-blue-400 font-medium transition-colors duration-300 text-left";
+              const mobileClassName = `text-gray-800 dark:text-gray-200 hover:text-blue-600 dark:hover:text-blue-400 font-medium transition-colors duration-300 ${
+                language === 'ar' ? 'text-right' : 'text-left'
+              }`;
 
               if (url) {
                 return (

@@ -86,7 +86,7 @@ export const Skills: React.FC = () => {
                   {skill.items.map((item, itemIndex) => (
                     <div key={itemIndex}>
                       <div className="flex justify-between mb-2">
-                        <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                        <span dir="ltr" className="text-sm font-medium text-gray-700 dark:text-gray-300">
                           {item.name}
                         </span>
                         <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
@@ -164,7 +164,7 @@ export const Skills: React.FC = () => {
                         </span>
                       </div>
                     </div>
-                    <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                    <span dir="ltr" className="text-sm font-medium text-gray-700 dark:text-gray-300">
                       {skill.name}
                     </span>
                   </div>

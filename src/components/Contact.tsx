@@ -45,7 +45,7 @@ export const Contact: React.FC = () => {
       const result = await response.json();
       
       if (result.created === 1) {
-        alert('تم إرسال الرسالة بنجاح!');
+        alert(t('messageSent'));
         setFormData({
           name: '',
           email: '',
@@ -56,7 +56,7 @@ export const Contact: React.FC = () => {
       }
     } catch (error) {
       console.error('حدث خطأ أثناء الإرسال:', error);
-      alert('حدث خطأ أثناء إرسال الرسالة، يرجى المحاولة مرة أخرى.');
+      alert(t('messageFailed'));
     } finally {
       setIsSubmitting(false);
     }
@@ -186,7 +186,7 @@ export const Contact: React.FC = () => {
                   className={`w-full px-6 py-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-xl hover:shadow-2xl hover:shadow-blue-500/25 transition-all duration-300 transform ${isSubmitting ? 'opacity-70 cursor-not-allowed' : 'hover:scale-105'} font-medium flex items-center justify-center space-x-2`}
                 >
                   <FiSend className={isSubmitting ? 'animate-pulse' : ''} />
-                  <span>{isSubmitting ? 'جاري الإرسال...' : t('sendMessageBtn')}</span>
+                  <span>{isSubmitting ? t('sending') : t('sendMessageBtn')}</span>
                 </button>
               </form>
             </div>
@@ -217,7 +217,7 @@ export const Contact: React.FC = () => {
                     {
                       icon: FiMapPin,
                       title: t('location'),
-                      content: 'Desouk, Kafr El-Sheikh',
+                      content: t('locationText'),
                       color: 'bg-purple-500'
                     }
                   ].map((item, index) => (
