@@ -1,4 +1,4 @@
-import{r as G,j as et}from"./index-nQrQqjeT.js";const Dt={circle:0,square:1,ring:2,sparkle:3},Ot={parallax:0,repel:1,attract:2},zt={none:0,up:1,down:2,forward:3},It=2e4,tt=900,ot=9e3,oe=4,ve=10,pe=1/Math.tan(7.5*Math.PI/180),it=.1,Y=100,Vt=1.8,Be=1.5,st=520,ct=46,Ut=`#version 300 es
+import{r as G,j as et}from"./index-DgPOaQ3R.js";const Dt={circle:0,square:1,ring:2,sparkle:3},Ot={parallax:0,repel:1,attract:2},zt={none:0,up:1,down:2,forward:3},It=2e4,tt=900,ot=9e3,oe=4,ve=10,pe=1/Math.tan(7.5*Math.PI/180),it=.1,Y=100,Vt=1.8,Be=1.5,st=520,ct=46,Ut=`#version 300 es
 precision highp float;
 layout(location = 0) in vec2 aCorner;
 layout(location = 1) in vec3 aPosition;
