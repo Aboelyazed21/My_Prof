@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { FiMail, FiPhone, FiMapPin, FiSend } from 'react-icons/fi';
-import { FaLinkedin, FaGithub, FaTwitter } from 'react-icons/fa';
-import { SiBehance } from 'react-icons/si';
+import { FaGithub, FaWhatsapp } from 'react-icons/fa';
 import { useLanguage } from '../contexts/LanguageContext';
 import { AnimatedSection } from './AnimatedSection';
 
@@ -253,14 +252,17 @@ export const Contact: React.FC = () => {
                   </h4>
                   <div className="flex space-x-4">
                     {[
-                      { Icon: FaLinkedin, href: '#', color: 'hover:text-blue-600' },
-                      { Icon: FaGithub, href: '#', color: 'hover:text-gray-900 dark:hover:text-white' },
-                      { Icon: FaTwitter, href: '#', color: 'hover:text-blue-400' },
-                      { Icon: SiBehance, href: '#', color: 'hover:text-blue-500' }
-                    ].map(({ Icon, href, color }, index) => (
+                      { Icon: FaGithub, href: 'https://github.com/Aboelyazed21', label: 'GitHub', color: 'hover:text-gray-900 dark:hover:text-white' },
+                      { Icon: FaWhatsapp, href: 'https://wa.me/201060965014', label: 'WhatsApp', color: 'hover:text-green-600' },
+                      { Icon: FiMail, href: 'mailto:aboalazedhatem@gmail.com', label: 'Email', color: 'hover:text-blue-600' }
+                    ].map(({ Icon, href, label, color }, index) => (
                       <a
                         key={index}
                         href={href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={label}
+                        title={label}
                         className={`w-12 h-12 flex items-center justify-center rounded-xl bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 ${color} transition-all duration-300 transform hover:scale-110 hover:shadow-lg`}
                       >
                         <Icon size={20} />
