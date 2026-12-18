@@ -708,20 +708,6 @@ export const projects: Project[] = [
     updated: '2026-09-25',
   },
   {
-    id: 50,
-    repo: "Bio1",
-    title: { ar: "حكايتنا معاً — صفحة تفاعلية", en: "Our story — interactive page" },
-    description: { ar: "صفحة شخصية تفاعلية بعدّادات وقلوب متحركة، عربي RTL وتصميم وردي.", en: "An interactive personal page with counters and animated hearts, Arabic RTL and a pink design." },
-    category: 'sites',
-    tags: ["HTML", "CSS", "Animation"],
-    cover: "thumb-bio1.jpg",
-    shot: true,
-    demo: "https://aboelyazed21.github.io/Bio1/",
-    github: "https://github.com/Aboelyazed21/Bio1",
-    lang: "HTML",
-    updated: '2026-04-14',
-  },
-  {
     id: 51,
     repo: "Aboelyazed21.github.io",
     title: { ar: "مواقع المطاعم — صفحة الخدمة", en: "Restaurant websites — service page" },
@@ -752,8 +738,8 @@ export const projects: Project[] = [
 ];
 
 export const stats = {
-  projects: 52,
-  live: 25,
+  projects: 51,
+  live: 24,
   categories: 9,
   languages: 10,
 };
