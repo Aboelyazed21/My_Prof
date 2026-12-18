@@ -1,11 +1,10 @@
 import React from 'react';
 import {
   FiGithub,
-  FiLinkedin,
-  FiTwitter,
+  FiMail,
+  FiMessageCircle,
   FiArrowDown,
 } from 'react-icons/fi';
-import { SiBehance } from 'react-icons/si';
 import { useLanguage } from '../contexts/LanguageContext';
 import { AnimatedSection } from './AnimatedSection';
 import { HeroParticles } from './effects/HeroParticles';
@@ -562,25 +561,9 @@ export const Hero: React.FC = () => {
                   max-w-2xl
                   mx-auto
                   lg:mx-0
-                  min-h-[6em]
-                  sm:min-h-[4em]
                 `}
               >
-
-                <TypeAnimation
-                  key={language}
-                  sequence={[
-                    t('heroDescription'),
-                  ]}
-                  wrapper="span"
-                  speed={45}
-                  style={{
-                    display: 'inline',
-                  }}
-                  repeat={0}
-                  cursor={false}
-                />
-
+                {t('heroDescription')}
               </p>
 
             </AnimatedSection>
@@ -727,17 +710,8 @@ export const Hero: React.FC = () => {
 
                 {[
                   {
-                    Icon: FiLinkedin,
-                    href: '#',
-                    label: 'LinkedIn',
-                    motion: 'linkedin',
-                    color:
-                      'hover:text-blue-600 hover:border-blue-500 hover:bg-blue-50 dark:hover:bg-blue-500/10',
-                  },
-
-                  {
                     Icon: FiGithub,
-                    href: '#',
+                    href: 'https://github.com/Aboelyazed21',
                     label: 'GitHub',
                     motion: 'github',
                     color:
@@ -745,21 +719,21 @@ export const Hero: React.FC = () => {
                   },
 
                   {
-                    Icon: FiTwitter,
-                    href: '#',
-                    label: 'Twitter',
-                    motion: 'twitter',
+                    Icon: FiMail,
+                    href: 'mailto:aboalazedhatem@gmail.com',
+                    label: 'Email',
+                    motion: 'linkedin',
                     color:
-                      'hover:text-blue-400 hover:border-blue-400 hover:bg-blue-50 dark:hover:bg-blue-500/10',
+                      'hover:text-blue-600 hover:border-blue-500 hover:bg-blue-50 dark:hover:bg-blue-500/10',
                   },
 
                   {
-                    Icon: SiBehance,
-                    href: '#',
-                    label: 'Behance',
-                    motion: 'behance',
+                    Icon: FiMessageCircle,
+                    href: 'https://wa.me/201060965014',
+                    label: 'WhatsApp',
+                    motion: 'twitter',
                     color:
-                      'hover:text-blue-500 hover:border-blue-500 hover:bg-blue-50 dark:hover:bg-blue-500/10',
+                      'hover:text-green-600 hover:border-green-500 hover:bg-green-50 dark:hover:bg-green-500/10',
                   },
                 ].map(
                   ({

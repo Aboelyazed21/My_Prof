@@ -205,13 +205,15 @@ export const Contact: React.FC = () => {
                     {
                       icon: FiMail,
                       title: t('emailLabel'),
-                      content: 'aboelyazed.hatem@example.com',
+                      content: 'aboalazedhatem@gmail.com',
+                      href: 'mailto:aboalazedhatem@gmail.com',
                       color: 'bg-blue-500'
                     },
                     {
                       icon: FiPhone,
                       title: t('phone'),
-                      content: '+20 01060965014',
+                      content: '+20 106 096 5014',
+                      href: 'tel:+201060965014',
                       color: 'bg-green-500'
                     },
                     {
@@ -229,9 +231,17 @@ export const Contact: React.FC = () => {
                         <h4 className="text-base font-semibold text-gray-900 dark:text-white">
                           {item.title}
                         </h4>
-                        <p className="text-sm text-gray-600 dark:text-gray-400">
-                          {item.content}
-                        </p>
+                        {item.href ? (
+                          <a
+                            href={item.href}
+                            dir="ltr"
+                            className="text-sm text-gray-600 transition-colors hover:text-blue-600 dark:text-gray-400 dark:hover:text-blue-400"
+                          >
+                            {item.content}
+                          </a>
+                        ) : (
+                          <p className="text-sm text-gray-600 dark:text-gray-400">{item.content}</p>
+                        )}
                       </div>
                     </div>
                   ))}

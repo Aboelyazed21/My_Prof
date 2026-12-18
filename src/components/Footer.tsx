@@ -1,6 +1,6 @@
 import React from 'react';
-import { FaLinkedin, FaGithub, FaTwitter } from 'react-icons/fa';
-import { SiBehance } from 'react-icons/si';
+import { FaGithub, FaWhatsapp } from 'react-icons/fa';
+import { FiMail } from 'react-icons/fi';
 import { useLanguage } from '../contexts/LanguageContext';
 import { FooterGlitch } from './effects/FooterGlitch';
 
@@ -36,10 +36,9 @@ export const Footer: React.FC = () => {
             </p>
             <div className="flex space-x-4">
               {[
-                { Icon: FaLinkedin, href: '#', color: 'hover:text-blue-400' },
-                { Icon: FaGithub, href: '#', color: 'hover:text-gray-300' },
-                { Icon: FaTwitter, href: '#', color: 'hover:text-blue-400' },
-                { Icon: SiBehance, href: '#', color: 'hover:text-blue-500' }
+                { Icon: FaGithub, href: 'https://github.com/Aboelyazed21', color: 'hover:text-white' },
+                { Icon: FaWhatsapp, href: 'https://wa.me/201060965014', color: 'hover:text-green-400' },
+                { Icon: FiMail, href: 'mailto:aboalazedhatem@gmail.com', color: 'hover:text-blue-400' }
               ].map(({ Icon, href, color }, index) => (
                 <a
                   key={index}
@@ -50,28 +49,6 @@ export const Footer: React.FC = () => {
                 </a>
               ))}
             </div>
-          </div>
-
-          {/* Quick Links */}
-          <div>
-            <h3 className="text-lg font-bold mb-6">{t('quickLinks')}</h3>
-            <ul className="space-y-3">
-              {[
-                { key: 'home', id: 'home' },
-                { key: 'skills', id: 'skills' },
-                { key: 'portfolio', id: 'portfolio' },
-                { key: 'contact', id: 'contact' }
-              ].map(({ key, id }) => (
-                <li key={key}>
-                  <button
-                    onClick={() => scrollToSection(id)}
-                    className="text-gray-400 hover:text-white transition-colors duration-300 hover:translate-x-1 transform"
-                  >
-                    {t(key)}
-                  </button>
-                </li>
-              ))}
-            </ul>
           </div>
 
           {/* Services */}
@@ -100,12 +77,22 @@ export const Footer: React.FC = () => {
             © {currentYear} Aboelyazed Hatem. {t('allRightsReserved')}
           </p>
           <div className="flex items-center gap-4 text-sm">
-            <a href="#" className="text-gray-400 hover:text-white transition-colors duration-300">
-              {t('privacyPolicy')}
+            <a
+              href="https://github.com/Aboelyazed21"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-gray-400 hover:text-white transition-colors duration-300"
+            >
+              GitHub
             </a>
             <span className="text-gray-600">|</span>
-            <a href="#" className="text-gray-400 hover:text-white transition-colors duration-300">
-              {t('termsConditions')}
+            <a
+              href="https://wa.me/201060965014"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-gray-400 hover:text-white transition-colors duration-300"
+            >
+              WhatsApp
             </a>
           </div>
         </div>

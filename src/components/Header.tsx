@@ -17,6 +17,7 @@ const navItems = [
 export const Header: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState('home');
   const { t, language } = useLanguage();
 
   useEffect(() => {
@@ -26,6 +27,23 @@ export const Header: React.FC = () => {
 
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  // Keep the nav in sync with the section the reader is actually looking at.
+  useEffect(() => {
+    const ids = navItems.filter((i) => i.id).map((i) => i.id as string);
+    const onScroll = () => {
+      const line = window.scrollY + 140;
+      let current = ids[0];
+      ids.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el && el.offsetTop <= line) current = id;
+      });
+      setActiveSection(current);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   const scrollToSection = (sectionId: string) => {
@@ -42,13 +60,13 @@ export const Header: React.FC = () => {
         ? 'bg-white/95 dark:bg-gray-900/95 backdrop-blur-md shadow-lg' 
         : 'bg-white/90 dark:bg-gray-900/90 backdrop-blur-sm'
     }`}>
-      <div className="container mx-auto px-6 py-4 flex items-center justify-between">
+      <div className="container mx-auto px-4 sm:px-6 py-3 sm:py-4 flex items-center justify-between gap-2">
         
         {/* Logo */}
         <div className={`flex items-center ${language === 'ar' ? 'order-3' : 'order-1'}`}>
           <button
             onClick={() => scrollToSection('home')}
-            className="shine-text text-2xl font-bold hover:scale-105 transition-transform duration-300"
+            className="shine-text whitespace-nowrap text-lg sm:text-xl md:text-2xl font-bold hover:scale-105 transition-transform duration-300"
           >
             Aboelyazed Hatem
           </button>
@@ -74,14 +92,22 @@ export const Header: React.FC = () => {
               );
             }
 
+            const isActive = activeSection === id;
             return (
               <button
                 key={key}
                 onClick={() => scrollToSection(id as string)}
-                className={commonClassName}
+                aria-current={isActive ? 'page' : undefined}
+                className={`${commonClassName} ${
+                  isActive ? 'text-blue-600 dark:text-blue-400' : ''
+                }`}
               >
                 {t(key)}
-                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-blue-600 transition-all duration-300 group-hover:w-full"></span>
+                <span
+                  className={`absolute bottom-0 left-0 h-0.5 bg-blue-600 transition-all duration-300 group-hover:w-full ${
+                    isActive ? 'w-full' : 'w-0'
+                  }`}
+                ></span>
               </button>
             );
           })}
@@ -92,13 +118,6 @@ export const Header: React.FC = () => {
           <ThemeToggle />
           <LanguageToggle />
           
-          <button
-            onClick={() => scrollToSection('contact')}
-            className="hidden sm:block px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105"
-          >
-            {t('contactMe')}
-          </button>
-
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             aria-label={isMobileMenuOpen ? t('closeMenu') : t('openMenu')}
@@ -135,23 +154,21 @@ export const Header: React.FC = () => {
                 );
               }
 
+              const isActive = activeSection === id;
               return (
                 <button
                   key={key}
                   onClick={() => scrollToSection(id as string)}
-                  className={mobileClassName}
+                  aria-current={isActive ? 'page' : undefined}
+                  className={`${mobileClassName} ${
+                    isActive ? 'text-blue-600 dark:text-blue-400' : ''
+                  }`}
                 >
                   {t(key)}
                 </button>
               );
             })}
             
-            <button
-              onClick={() => scrollToSection('contact')}
-              className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors duration-300 self-start mt-4"
-            >
-              {t('contactMe')}
-            </button>
           </div>
         </div>
       </div>
