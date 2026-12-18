@@ -123,7 +123,7 @@ const translations = {
     toggleLanguage: "تغيير اللغة",
     openMenu: "فتح القائمة",
     closeMenu: "إغلاق القائمة",
-    pageTitle: "أبواليزيد حاتم - مطور ومصمم مواقع",
+    pageTitle: "أبو اليزيد حاتم — مهندس برمجيات | معرض الأعمال",
   },
   en: {
     // Navigation
@@ -227,7 +227,7 @@ const translations = {
     toggleLanguage: "Toggle language",
     openMenu: "Open menu",
     closeMenu: "Close menu",
-    pageTitle: "Aboelyazed Hatem - Web Developer & Designer",
+    pageTitle: "Aboelyazed Hatem — Software Engineer | Portfolio",
   }
 };
 
